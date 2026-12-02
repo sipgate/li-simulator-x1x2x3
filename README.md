@@ -48,26 +48,25 @@ The simulator can be configured by environment if needed (e.g. to talk to a "rea
 **Description:** The ID of the simulated ADMF  
 **Default Value:** `admf-id`
 
-### SIPGATE_LI_SIMULATOR_CLIENTCERTKEYSTORE_PATH
+TLS uses the Spring Boot SSL bundles `simulator` and `networkelement` with PEM files. Without certificates a bundle
+falls back to the JVM defaults (no client certificate, default trust store). Values are resource locations, e.g.
+`file:/mutual-tls-stores/certs/simulator.crt`.
 
-**Description:** The Path to the keystore holding the client TLS cert of the ADMF. This certificate is presented to the
-NE.  
-**Default Value:** `/tmp/keystore.p12`
+### SPRING_SSL_BUNDLE_PEM_SIMULATOR_KEYSTORE_CERTIFICATE
 
-### SIPGATE_LI_SIMULATOR_CLIENTCERTKEYSTORE_PASSWORD
+**Description:** The client TLS certificate of the ADMF, presented to the NE on X1. The simulator also presents it as the
+server certificate of its X2/X3 server.  
+**Default Value:** none
 
-**Description:** The password for the above-mentioned file  
-**Default Value:** `changeit`
+### SPRING_SSL_BUNDLE_PEM_SIMULATOR_KEYSTORE_PRIVATEKEY
 
-### SIPGATE_LI_SIMULATOR_SERVERCERTTRUSTSTORE_PATH
+**Description:** The private key of the above-mentioned certificate  
+**Default Value:** none
 
-**Description:** The Path to the truststore. Must contain a valid cert of the network element.  
-**Default Value:** `/tmp/truststore.jks`
+### SPRING_SSL_BUNDLE_PEM_SIMULATOR_TRUSTSTORE_CERTIFICATE
 
-### SIPGATE_LI_SIMULATOR_SERVERCERTTRUSTSTORE_PASSWORD
-
-**Description:** The password for the above-mentioned file  
-**Default Value:** `changeit`
+**Description:** The CA certificate(s) to trust for the network element on X1 and for X2/X3 clients.  
+**Default Value:** none
 
 ### SIPGATE_LI_SIMULATOR_X2X3SERVER_SSLENABLED
 
@@ -89,27 +88,22 @@ NE.
 **Description:** The maximum length in bytes of the X2/X3 packet payload  
 **Default Value:** `8192`
 
-### SIPGATE_LI_NETWORKELEMENT_CLIENTCERTKEYSTORE_PATH
+### SPRING_SSL_BUNDLE_PEM_NETWORKELEMENT_KEYSTORE_CERTIFICATE
 
-**Description:** The path of the client keystore of the simulated network element. This is used for the route
-`POST /sip`. This triggers the simulator to connect to itself and deliver an X2 PDU. We used that to validate our own
-li-lib encoders and decoders.  
-**Default Value:** `/mutual-tls-stores/network-element-keystore.p12`
+**Description:** The client certificate of the simulated network element. This is used for the route `POST /sip`, which
+triggers the simulator to connect to itself and deliver an X2 PDU. We used that to validate our own li-lib encoders and
+decoders.  
+**Default Value:** none
 
-### SIPGATE_LI_NETWORKELEMENT_CLIENTCERTKEYSTORE_PASSWORD
+### SPRING_SSL_BUNDLE_PEM_NETWORKELEMENT_KEYSTORE_PRIVATEKEY
 
-**Description:** The password for the above-mentioned file  
-**Default Value:** `changeit`
+**Description:** The private key of the above-mentioned certificate  
+**Default Value:** none
 
-### SIPGATE_LI_NETWORKELEMENT_SERVERCERTTRUSTSTORE_PATH
+### SPRING_SSL_BUNDLE_PEM_NETWORKELEMENT_TRUSTSTORE_CERTIFICATE
 
-**Description:** The truststore containing the MDF server public cert  
-**Default Value:** `/mutual-tls-stores/network-element-truststore.jks`
-
-### SIPGATE_LI_NETWORKELEMENT_SERVERCERTTRUSTSTORE_PASSWORD
-
-**Description:** The password for the above-mentioned file  
-**Default Value:** `changeit`
+**Description:** The CA certificate(s) to trust for the MDF server certificate  
+**Default Value:** none
 
 ```mermaid
 ---
@@ -120,10 +114,10 @@ flowchart LR
   simulator-ne[Simulator acting as NE]
   ne[Network element]
   mdf[Mediation Delivery Function]
-  simulator-admf -- X1: send certificate from\nsimulator . clientCertKeyStore --> ne
-  ne -- X1: reply with certificate matching\nsimulator . serverCertTrustStore --> simulator-admf
-  simulator-ne -- X2 or X3: send certificate from\nnetworkElement . clientCertKeyStore --> mdf
-  mdf -- X2 or X3: reply with certificate matching\nnetworkElement . serverCertTrustStore --> simulator-ne
+  simulator-admf -- X1: send certificate from\nbundle simulator . keystore --> ne
+  ne -- X1: reply with certificate matching\nbundle simulator . truststore --> simulator-admf
+  simulator-ne -- X2 or X3: send certificate from\nbundle networkelement . keystore --> mdf
+  mdf -- X2 or X3: reply with certificate matching\nbundle networkelement . truststore --> simulator-ne
 ```
 
 ## Preparing a new release

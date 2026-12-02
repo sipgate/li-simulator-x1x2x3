@@ -74,21 +74,6 @@ services:
     command:
       - "/init-mtls/create-certificates.sh"
 
-  init-simulator-stores:
-    image: eclipse-temurin:21-alpine
-    volumes:
-      - "./docker/init-mutual-tls:/init-mtls"
-      - "mutual-tls-stores:/mutual-tls-stores"
-    environment:
-      ROLE: "simulator"
-    command:
-      - "/init-mtls/create-keystores.sh"
-    depends_on:
-      init-admf-x1-stores:
-        condition: service_completed_successfully
-      init-ne-x1-stores:
-        condition: service_completed_successfully
-
 volumes:
   mutual-tls-stores:
 

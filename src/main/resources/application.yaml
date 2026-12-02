@@ -1,29 +1,24 @@
 spring:
   application:
     name: simulator
+  ssl:
+    bundle:
+      pem:
+        # Certificates and keys are PEM files, set with SPRING_SSL_BUNDLE_PEM_<SIMULATOR|NETWORKELEMENT>_*; see README.
+        simulator:
+          protocol: TLSv1.3
+        networkelement:
+          protocol: TLSv1.3
 sipgate:
   li:
     simulator:
       targetUri: https://localhost/X1/NE
       admfIdentifier: admf-id
-      clientCertKeyStore:
-        path: "/tmp/keystore.p12"
-        password: changeit
-      serverCertTrustStore:
-        path: "/tmp/truststore.jks"
-        password: changeit
       x2x3Server:
         maxHeaderLength: 320 # currently quite arbitrary
         maxPayloadLength: 8192 # currently quite arbitrary
         port: 42069
         sslEnabled: true
-    networkElement:
-      clientCertKeyStore:
-        path: "/mutual-tls-stores/network-element-keystore.p12"
-        password: changeit
-      serverCertTrustStore:
-        path: "/mutual-tls-stores/network-element-truststore.jks"
-        password: changeit
 
 management:
   endpoints:

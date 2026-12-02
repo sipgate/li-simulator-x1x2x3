@@ -6,19 +6,6 @@ sipgate:
     simulator:
       targetUri: http://localhost:8443/X1/NE
       admfIdentifier: admf-id
-      clientCertKeyStore:
-        path: ""
-        password: ""
-      serverCertTrustStore:
-        path: ""
-        password: ""
-    networkElement:
-      clientCertKeyStore:
-        path: ""
-        password: ""
-      serverCertTrustStore:
-        path: ""
-        password: ""
 
 management:
   endpoints:

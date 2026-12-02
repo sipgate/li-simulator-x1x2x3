@@ -3,6 +3,7 @@
  */
 package com.sipgate.li.simulator.e2e;
 
+import com.sipgate.li.simulator.config.LegacyAccessorNaming;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -33,6 +34,10 @@ public class SimulatorClientExtension extends TypeBasedParameterResolver<Simulat
 
     final var baseUri = URI.create(String.format("http://%s:%d", serviceHost, servicePort));
 
-    return (simulatorClient = new SimulatorClient(HttpClient.newHttpClient(), baseUri, JsonMapper.builder().build()));
+    return (simulatorClient = new SimulatorClient(
+      HttpClient.newHttpClient(),
+      baseUri,
+      JsonMapper.builder().accessorNaming(new LegacyAccessorNaming()).build()
+    ));
   }
 }

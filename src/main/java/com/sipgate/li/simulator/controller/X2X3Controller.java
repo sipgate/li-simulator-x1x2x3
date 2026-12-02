@@ -7,6 +7,7 @@ import com.sipgate.li.lib.x2x3.protocol.PayloadDirection;
 import com.sipgate.li.lib.x2x3.protocol.PayloadFormat;
 import com.sipgate.li.lib.x2x3.protocol.PduObject;
 import com.sipgate.li.lib.x2x3.protocol.PduType;
+import com.sipgate.li.simulator.config.LegacyAccessorNaming;
 import com.sipgate.li.simulator.rtp.RtpMediaExtractor;
 import com.sipgate.li.simulator.x2x3.X2X3Memory;
 import io.swagger.v3.oas.annotations.Operation;
@@ -43,7 +44,7 @@ public class X2X3Controller {
 
   private final X2X3Memory x2X3Memory;
   private static final Logger LOGGER = LoggerFactory.getLogger(X2X3Controller.class);
-  private static final JsonMapper JSON_MAPPER = JsonMapper.builder().build();
+  private static final JsonMapper JSON_MAPPER = JsonMapper.builder().accessorNaming(new LegacyAccessorNaming()).build();
 
   public X2X3Controller(final X2X3Memory x2X3Memory) {
     this.x2X3Memory = x2X3Memory;

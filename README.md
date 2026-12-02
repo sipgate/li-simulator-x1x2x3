@@ -18,7 +18,7 @@ our [li-library for X1/X2/X3](https://github.com/sipgate/li-lib-x1x2x3/)
 2. Run `npm install` for git hooks and prettier (code formatting)
 3. For TLS setup and running the simulator, run `docker compose up --build`
 
-The API documentation is available at `http://localhost:8080/swagger-ui.html`.
+The API documentation is available at <http://localhost:8080/swagger-ui.html>.
 
 ## Docker tags
 
@@ -41,7 +41,7 @@ The simulator can be configured by environment if needed (e.g. to talk to a "rea
 ### SIPGATE_LI_SIMULATOR_TARGETURI
 
 **Description:** The URL of the Network Element  
-**Default Value:** `https://localhost/X1/NE`
+**Default Value:** <https://localhost/X1/NE>
 
 ### SIPGATE_LI_SIMULATOR_ADMFIDENTIFIER
 
@@ -253,7 +253,7 @@ curl -X POST "http://localhost:8080/x2x3/reset"
 
 ## Further information
 
-- EVE Explains: ETSI TS 103 221 - X1/X2/X3 https://www.lawfulinterception.com/explains/etsi-ts-103-221/
+- [EVE Explains: ETSI TS 103 221 - X1/X2/X3](https://www.lawfulinterception.com/explains/etsi-ts-103-221/)
 
 ## Security Disclosure
 

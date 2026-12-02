@@ -19,6 +19,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.ssl.SslBundles;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 
 @Configuration
 @ConfigurationProperties(prefix = "sipgate.li.simulator")
@@ -68,7 +69,8 @@ public class SimulatorConfig {
 
   /** TLS for X1 to the network element and for the X2/X3 server: SSL bundle {@code spring.ssl.bundle.pem.simulator}. */
   @Bean
-  SSLContext simulatorSslContext(final SslBundles sslBundles) {
+  SSLContext simulatorSslContext(final SslBundles sslBundles, final Environment environment) {
+    RemovedStoreProperties.reject(environment, "sipgate.li.simulator", "simulator");
     return sslBundles.getBundle("simulator").createSslContext();
   }
 

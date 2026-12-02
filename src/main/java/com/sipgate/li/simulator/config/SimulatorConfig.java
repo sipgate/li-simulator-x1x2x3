@@ -9,21 +9,14 @@ import com.sipgate.li.lib.x1.client.X1RequestFactory;
 import com.sipgate.li.lib.x2x3.server.X2X3Decoder;
 import com.sipgate.li.lib.x2x3.server.X2X3Server;
 import com.sipgate.li.simulator.x2x3.X2X3Memory;
-import com.sipgate.util.SSLContextBuilder;
-import java.io.IOException;
 import java.net.URI;
-import java.security.KeyManagementException;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
-import java.security.NoSuchProviderException;
-import java.security.UnrecoverableKeyException;
-import java.security.cert.CertificateException;
 import javax.net.ssl.SSLContext;
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.ssl.SslBundles;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -36,8 +29,6 @@ public class SimulatorConfig {
   private URI targetUri;
   private String admfIdentifier;
 
-  private SslStore clientCertKeyStore;
-  private SslStore serverCertTrustStore;
   private X2X3ServerConfig x2X3ServerConfig;
 
   public void setTargetUri(final URI targetUri) {
@@ -46,14 +37,6 @@ public class SimulatorConfig {
 
   public void setAdmfIdentifier(final String admfIdentifier) {
     this.admfIdentifier = admfIdentifier;
-  }
-
-  public void setClientCertKeyStore(final SslStore clientCertKeyStore) {
-    this.clientCertKeyStore = clientCertKeyStore;
-  }
-
-  public void setServerCertTrustStore(final SslStore serverCertTrustStore) {
-    this.serverCertTrustStore = serverCertTrustStore;
   }
 
   public void setX2X3Server(final X2X3ServerConfig x2X3ServerConfig) {
@@ -83,13 +66,10 @@ public class SimulatorConfig {
     ).addConsumer(x2X3Memory);
   }
 
+  /** TLS for X1 to the network element and for the X2/X3 server: SSL bundle {@code spring.ssl.bundle.pem.simulator}. */
   @Bean
-  SSLContext simulatorSslContext()
-    throws UnrecoverableKeyException, CertificateException, NoSuchAlgorithmException, KeyStoreException, IOException, NoSuchProviderException, KeyManagementException {
-    return SSLContextBuilder.newBuilder()
-      .withKeyStore(clientCertKeyStore.path(), clientCertKeyStore.password())
-      .withTrustStore(serverCertTrustStore.path(), serverCertTrustStore.password())
-      .build();
+  SSLContext simulatorSslContext(final SslBundles sslBundles) {
+    return sslBundles.getBundle("simulator").createSslContext();
   }
 
   public record X2X3ServerConfig(int maxHeaderLength, int maxPayloadLength, int port, boolean sslEnabled) {}

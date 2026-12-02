@@ -3,7 +3,6 @@
  */
 package com.sipgate.li.simulator.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sipgate.li.lib.x2x3.protocol.PayloadDirection;
 import com.sipgate.li.lib.x2x3.protocol.PayloadFormat;
 import com.sipgate.li.lib.x2x3.protocol.PduObject;
@@ -36,6 +35,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import tools.jackson.databind.json.JsonMapper;
 
 @RestController
 @RequestMapping("/x2x3")
@@ -43,6 +43,7 @@ public class X2X3Controller {
 
   private final X2X3Memory x2X3Memory;
   private static final Logger LOGGER = LoggerFactory.getLogger(X2X3Controller.class);
+  private static final JsonMapper JSON_MAPPER = JsonMapper.builder().build();
 
   public X2X3Controller(final X2X3Memory x2X3Memory) {
     this.x2X3Memory = x2X3Memory;
@@ -192,12 +193,7 @@ public class X2X3Controller {
         return pdu.toString();
       }
       case "json" -> {
-        final var objectMapper = new ObjectMapper();
-        try {
-          return objectMapper.writeValueAsString(pdu);
-        } catch (final IOException e) {
-          throw new RuntimeException(e);
-        }
+        return JSON_MAPPER.writeValueAsString(pdu);
       }
       case "hex" -> {
         final var pduBytes = new ByteArrayOutputStream();

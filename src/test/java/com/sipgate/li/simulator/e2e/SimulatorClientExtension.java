@@ -3,7 +3,6 @@
  */
 package com.sipgate.li.simulator.e2e;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -14,6 +13,7 @@ import org.junit.jupiter.api.extension.ParameterContext;
 import org.junit.jupiter.api.extension.support.TypeBasedParameterResolver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tools.jackson.databind.json.JsonMapper;
 
 public class SimulatorClientExtension extends TypeBasedParameterResolver<SimulatorClient> {
 
@@ -33,6 +33,6 @@ public class SimulatorClientExtension extends TypeBasedParameterResolver<Simulat
 
     final var baseUri = URI.create(String.format("http://%s:%d", serviceHost, servicePort));
 
-    return (simulatorClient = new SimulatorClient(HttpClient.newHttpClient(), baseUri, new ObjectMapper()));
+    return (simulatorClient = new SimulatorClient(HttpClient.newHttpClient(), baseUri, JsonMapper.builder().build()));
   }
 }

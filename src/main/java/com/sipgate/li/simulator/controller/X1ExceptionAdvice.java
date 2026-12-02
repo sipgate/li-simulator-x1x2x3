@@ -3,7 +3,6 @@
  */
 package com.sipgate.li.simulator.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sipgate.li.lib.x1.client.ErrorResponseClientException;
 import com.sipgate.li.lib.x1.client.TopLevelErrorClientException;
 import com.sipgate.li.lib.x1.client.X1ClientException;
@@ -15,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import tools.jackson.databind.ObjectMapper;
 
 @ControllerAdvice
 public class X1ExceptionAdvice {

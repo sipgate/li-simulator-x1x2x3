@@ -1,6 +1,6 @@
 services:
   network-element:
-    image: wiremock/wiremock:3.13.2-alpine@sha256:f8c42a38dca3f4a1d7219af11c80438740f39eebb1505b0f029aed743c20e147
+    image: wiremock/wiremock:3.13.3-alpine@sha256:4bba8a13dcdbd2e822f204fc3920527655db766e43758f91e5a65a2dbe5fbea2
     platform: linux/amd64
     environment:
       WIREMOCK_OPTIONS: |
